@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aynasia Labs — AI Lead Conversion System for Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --navy:#0F172A; --dgray:#111827; --blue:#2563EB; --sky:#38BDF8;
+  --green:#10B981; --white:#F8FAFC;
+  --bg:#0B1220; --bg-2:#0F172A; --panel:rgba(255,255,255,0.045);
+  --panel-border:rgba(255,255,255,0.08); --text:#E7ECF5; --text-dim:#94A3B8;
+  --radius:18px;
+}
+html.light{
+  --bg:#F1F5F9; --bg-2:#F8FAFC; --panel:rgba(255,255,255,0.75);
+  --panel-border:rgba(15,23,42,0.08); --text:#0F172A; --text-dim:#5B6577;
+}
+*{box-sizing:border-box; scrollbar-width:thin; scrollbar-color:#334155 transparent;}
+body{
+  font-family:'Inter',sans-serif; background:var(--bg); color:var(--text);
+  margin:0; -webkit-font-smoothing:antialiased; transition:background .4s ease,color .4s ease;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(37,99,235,0.16), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(56,189,248,0.10), transparent 45%);
+  background-attachment:fixed;
+}
+h1,h2,h3,h4,.font-display{font-family:'Poppins',sans-serif;}
+.glass{
+  background:var(--panel); border:1px solid var(--panel-border);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  border-radius:var(--radius);
+}
+.text-dim{color:var(--text-dim);}
+.grad-text{background:linear-gradient(90deg,#38BDF8,#2563EB 55%,#10B981); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.btn-primary{
+  background:linear-gradient(135deg,#2563EB,#38BDF8); color:#fff; font-weight:600;
+  box-shadow:0 8px 30px -8px rgba(37,99,235,0.6); transition:transform .25s ease, box-shadow .25s ease;
+}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 40px -8px rgba(37,99,235,0.75);}
+.btn-ghost{border:1px solid var(--panel-border); color:var(--text); transition:all .25s ease; background:var(--panel);}
+.btn-ghost:hover{border-color:#38BDF8; color:#38BDF8;}
+.card-hover{transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;}
+.card-hover:hover{transform:translateY(-4px); border-color:rgba(56,189,248,0.4); box-shadow:0 20px 50px -20px rgba(37,99,235,0.5);}
+.dot-pulse{position:relative;}
+.dot-pulse::after{content:'';position:absolute;inset:-4px;border-radius:999px;background:#10B981;opacity:.35;animation:pulse 1.8s infinite;}
+@keyframes pulse{0%{transform:scale(.7);opacity:.5}70%{transform:scale(1.9);opacity:0}100%{opacity:0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.float{animation:floaty 5s ease-in-out infinite;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(24px)} to{opacity:1; transform:translateY(0)}}
+.reveal{animation:fadeUp .7s cubic-bezier(.2,.7,.3,1) both;}
+@keyframes typeblink{50%{opacity:0}}
+.caret{animation:typeblink 1s step-end infinite;}
+.scrollbar-none::-webkit-scrollbar{display:none;}
+.tick{background:linear-gradient(90deg, transparent, rgba(56,189,248,.5), transparent);}
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-thumb{background:#334155;border-radius:8px;}
+.kanban-col{min-height:70vh;}
+.lead-card{cursor:grab;}
+.lead-card.dragging{opacity:.4;}
+.tab-active{color:#fff; background:linear-gradient(135deg,#2563EB,#38BDF8);}
+.nav-link.active{background:var(--panel); color:#38BDF8; border-color:rgba(56,189,248,0.35);}
+.chip{font-size:11px; padding:2px 9px; border-radius:999px; font-weight:600;}
+input, select, textarea{background:rgba(255,255,255,0.03); border:1px solid var(--panel-border); color:var(--text); outline:none;}
+html.light input, html.light select, html.light textarea{background:#fff;}
+input:focus, select:focus, textarea:focus{border-color:#38BDF8; box-shadow:0 0 0 3px rgba(56,189,248,.15);}
+.hide{display:none !important;}
+.badge-score{font-weight:700; font-family:'Poppins',sans-serif;}
+</style>
+</head>
+<body class="scrollbar-none">
+
+<!-- ============ LOADING ============ -->
+<div id="loader" class="fixed inset-0 z-[999] flex items-center justify-center bg-[var(--bg)]">
+  <div class="text-center">
+    <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#38BDF8] flex items-center justify-center text-white font-bold text-xl font-display animate-pulse">A</div>
+    <p class="mt-4 text-dim text-sm tracking-widest uppercase">Aynasia Labs</p>
+  </div>
+</div>
+
+<!-- ============ LANDING PAGE ============ -->
+<div id="landing-page"></div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="app-shell" class="hide"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
